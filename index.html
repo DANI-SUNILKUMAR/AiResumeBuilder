@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder — Build Track</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="kp-app">
+    <header class="kp-topbar">
+        <div class="kp-topbar-section kp-topbar-left">
+            <span class="kp-topbar-title">AI Resume Builder</span>
+        </div>
+        <div class="kp-topbar-section kp-topbar-center">
+            <span id="kp-step-progress" class="kp-topbar-progress">Project 3 — Step 1 of 8</span>
+        </div>
+        <div class="kp-topbar-section kp-topbar-right">
+            <span id="kp-status-badge" class="kp-status-badge kp-status-not-started">Not Started</span>
+        </div>
+    </header>
+
+    <nav class="kp-nav">
+        <div class="kp-nav-inner">
+            <ul class="kp-nav-list">
+                <li class="kp-nav-item"><a href="/rb/01-problem" data-route="/rb/01-problem" class="kp-nav-link">01 Problem</a></li>
+                <li class="kp-nav-item"><a href="/rb/02-market" data-route="/rb/02-market" class="kp-nav-link">02 Market</a></li>
+                <li class="kp-nav-item"><a href="/rb/03-architecture" data-route="/rb/03-architecture" class="kp-nav-link">03 Arch</a></li>
+                <li class="kp-nav-item"><a href="/rb/04-hld" data-route="/rb/04-hld" class="kp-nav-link">04 HLD</a></li>
+                <li class="kp-nav-item"><a href="/rb/05-lld" data-route="/rb/05-lld" class="kp-nav-link">05 LLD</a></li>
+                <li class="kp-nav-item"><a href="/rb/06-build" data-route="/rb/06-build" class="kp-nav-link">06 Build</a></li>
+                <li class="kp-nav-item"><a href="/rb/07-test" data-route="/rb/07-test" class="kp-nav-link">07 Test</a></li>
+                <li class="kp-nav-item"><a href="/rb/08-ship" data-route="/rb/08-ship" class="kp-nav-link">08 Ship</a></li>
+                <li class="kp-nav-item"><a href="/rb/proof" data-route="/rb/proof" class="kp-nav-link">Proof</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="kp-context-header">
+        <div class="kp-context-inner">
+            <p id="kp-breadcrumb" class="kp-context-breadcrumb">Build Track</p>
+            <h1 id="kp-route-heading" class="kp-heading-display">AI Resume Builder</h1>
+            <p id="kp-route-subtext" class="kp-context-subtext">Automate the perfect resume for any job description.</p>
+        </div>
+    </section>
+
+    <main class="kp-main-shell">
+        <section class="kp-main-primary">
+            <div class="kp-card">
+                <header class="kp-card-header">
+                    <h2 id="kp-workspace-title" class="kp-heading-card">Workspace</h2>
+                </header>
+                <div id="kp-route-body" class="kp-route-body">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </section>
+
+        <aside class="kp-main-secondary">
+            <div class="kp-card kp-secondary-panel">
+                <header class="kp-card-header">
+                    <h2 class="kp-heading-card">Build Panel</h2>
+                </header>
+                <section class="kp-secondary-section">
+                    <h3 class="kp-heading-small">Copy This Into Lovable</h3>
+                    <div class="kp-prompt-box">
+                        <textarea id="lovable-prompt" class="kp-prompt-textarea" readonly>Select a step to see the prompt.</textarea>
+                        <button id="btn-copy-prompt" class="kp-btn kp-btn-secondary kp-btn-sm kp-prompt-copy">Copy</button>
+                    </div>
+                </section>
+                <section class="kp-secondary-section">
+                    <h3 class="kp-heading-small">Actions</h3>
+                    <div class="kp-button-stack">
+                        <a href="https://lovable.dev" target="_blank" class="kp-btn kp-btn-primary w-full">Build in Lovable</a>
+                        <div class="kp-button-row mt-2">
+                            <button id="btn-it-worked" class="kp-btn kp-btn-secondary flex-1">It Worked</button>
+                            <button id="btn-error" class="kp-btn kp-btn-secondary flex-1">Error</button>
+                        </div>
+                        <button id="btn-add-screenshot" class="kp-btn kp-btn-secondary w-full mt-2">Add Screenshot</button>
+                    </div>
+                </section>
+            </div>
+        </aside>
+    </main>
+
+    <footer id="proof-footer" class="kp-proof-footer" style="display: none;">
+        <div class="kp-proof-inner">
+            <div class="kp-proof-header">
+                <h2 class="kp-heading-small">Next Step Gating</h2>
+                <p class="kp-text-muted">You must complete the current artifact before moving forward.</p>
+            </div>
+            <div class="kp-proof-actions">
+                <button id="btn-next-step" class="kp-btn kp-btn-primary" disabled>Next Step</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
