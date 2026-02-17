@@ -115,7 +115,17 @@ const app = {
 
     handleRouting() {
         const path = window.location.pathname;
-        this.currentRoute = path === "/" ? "/rb/01-problem" : path;
+        const hash = window.location.hash.replace('#', '');
+
+        // Handle routes from path or hash (more robust for local files)
+        let route = hash || path;
+
+        // If it's a file path (contains index.html or doesn't start with /rb), default to first step
+        if (!route.startsWith("/rb") || route.includes("index.html")) {
+            route = "/rb/01-problem";
+        }
+
+        this.currentRoute = route;
         this.render();
         window.scrollTo(0, 0);
     },
